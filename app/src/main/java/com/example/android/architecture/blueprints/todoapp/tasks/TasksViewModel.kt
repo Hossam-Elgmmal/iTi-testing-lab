@@ -106,26 +106,12 @@ class TasksViewModel(application: Application) : AndroidViewModel(application) {
         currentFiltering = requestType
 
         // Depending on the filter type, set the filtering label, icon drawables, etc.
-        when (requestType) {
-            TasksFilterType.ALL_TASKS -> {
-                setFilter(
-                    R.string.label_all, R.string.no_tasks_all,
-                    R.drawable.logo_no_fill, true
-                )
-            }
-            TasksFilterType.ACTIVE_TASKS -> {
-                setFilter(
-                    R.string.label_active, R.string.no_tasks_active,
-                    R.drawable.ic_check_circle_96dp, false
-                )
-            }
-            TasksFilterType.COMPLETED_TASKS -> {
-                setFilter(
-                    R.string.label_completed, R.string.no_tasks_completed,
-                    R.drawable.ic_verified_user_96dp, false
-                )
-            }
-        }
+        setFilter(
+            filteringLabelString = requestType.filteringLabelString,
+            noTasksLabelString = requestType.noTasksLabelString,
+            noTaskIconDrawable = requestType.noTaskIconDrawable,
+            tasksAddVisible = requestType.tasksAddVisible
+        )
         // Refresh list
         loadTasks(false)
     }
