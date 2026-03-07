@@ -1,26 +1,31 @@
 package com.example.android.architecture.blueprints.todoapp.tasks
 
-import androidx.arch.core.executor.testing.InstantTaskExecutorRule
-import androidx.test.core.app.ApplicationProvider
+import androidx.lifecycle.MutableLiveData
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.android.architecture.blueprints.todoapp.data.source.TaskRepository
 import com.example.android.architecture.blueprints.todoapp.getOrAwaitValue
+import io.mockk.every
+import io.mockk.mockk
 import junit.framework.TestCase.assertEquals
 import org.junit.Before
-import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class TasksViewModelTest {
 
-    @get:Rule
-    val instantTaskExecutorRule = InstantTaskExecutorRule()
-
-    lateinit var tasksViewModel: TasksViewModel
+    private lateinit var tasksViewModel: TasksViewModel
+    private lateinit var tasksRepository: TaskRepository
 
     @Before
     fun beforeTest() {
-        tasksViewModel = TasksViewModel(ApplicationProvider.getApplicationContext())
+        tasksRepository = mockk()
+
+        every { tasksRepository.observeTasks() } returns MutableLiveData()
+
+        tasksViewModel = TasksViewModel(
+            tasksRepository
+        )
     }
 
 
